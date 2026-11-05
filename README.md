@@ -4,7 +4,7 @@ Course description: [sib.swiss/training/course/20260527_BAIBE](https://www.sib.s
 
 ## 📔 Agenda
 
-**09:00 - 10:30** [Introduction to LLMs, Embeddings and RAG](https://docs.google.com/presentation/d/1YylYJFhrXQew5cAug00TB9RVoU6sGaWT)
+**09:00 - 10:30** [Introduction to LLMs](https://sibcloud-my.sharepoint.com/:p:/g/personal/panayiotis_smeros_sib_swiss/IQCE8unXJfHJTq3YPySu-lYXAbY-DT-QrKlV1652lkuTkVg?e=az7Klq)
 
 **10:30 - 11:00** Coffee break
 
