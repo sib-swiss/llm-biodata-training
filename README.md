@@ -1,23 +1,29 @@
 # 🧑‍🏫 Building Agentic AI Applications for Biodata Exploration
 
-Course description: [sib.swiss/training/course/20260527_BAIBE](https://www.sib.swiss/training/course/20260527_BAIBE)
+[Course description](https://www.sib.swiss/training/course/20270118_BAIBE)
 
-## 📔 Agenda
+## 📔 Agenda (18 January)
 
-**09:00 - 10:30** [Introduction to LLMs](https://sibcloud-my.sharepoint.com/:p:/g/personal/panayiotis_smeros_sib_swiss/IQCE8unXJfHJTq3YPySu-lYXAbY-DT-QrKlV1652lkuTkVg?e=az7Klq)
+**09:00 - 10:30** [Introduction to LLMs](./slides/BAIBE%20Introductions%20to%20LLMs.pptx)
 
 **10:30 - 11:00** Coffee break
 
-**11:00 - 12:00** [Introduction to coding agents](https://sib-swiss.github.io/llm-biodata-training/?p=agents)
+**11:00 - 12:00** [Introduction to coding agents](./slides/BAIBE%20Coding%20agents%20for%20biodata%20exploration.pptx)
 
 **12:00 - 13:00** Lunch break
 
-**13:00 - 14:00** [Hands-on: using agentic tools for Biodata Exploration](https://sib-swiss.github.io/llm-biodata-training/?p=connect-tools)
+**13:00 - 13:30** Setting-up your environment
 
-**14:00 - 15:00** [Hands-on: end-to-end agentic AI application for biodata exploration](https://sib-swiss.github.io/llm-biodata-training/?p=webapp)
+**13:30 - 14:30** Hands-on: configure a coding agent for biodata exploration
+- Customize a Claude Code or OpenCode agent with suitable skills and MCP servers to answer complex biodata questions.
 
-**15:00 - 15:30** Coffee break
+**14:30 - 15:00** Coffee break
 
-**15:30 - 16:30** [Hands-on: building your own MCP server](https://sib-swiss.github.io/llm-biodata-training/?p=create-tools)
+**15:00 - 16:30** Hands-on: build your own agentic application
+- Complete a notebook with a simple agentic loop built with LangChain or PydanticAI: implement an MCP server and a skill to solve one of the complex questions from the first hands-on.
 
-**16:30 - 17:00** Wrap-up, Q&A
+**16:30 - 17:00** Wrap-up & Q&A
+
+## 📔 Agenda (19 January)
+
+TBD
