@@ -4,11 +4,11 @@
 
 ## 📔 Agenda (18 January)
 
-**09:00 - 10:30** [Introduction to LLMs](./slides/BAIBE%20Introductions%20to%20LLMs.pptx)
+**09:00 - 10:30** [Introduction to LLMs](./slides/BAIBE%20Introductions%20to%20LLMs.pdf)
 
 **10:30 - 11:00** Coffee break
 
-**11:00 - 12:00** [Introduction to coding agents](./slides/BAIBE%20Coding%20agents%20for%20biodata%20exploration.pptx)
+**11:00 - 12:00** [Introduction to coding agents](./slides/BAIBE%20Coding%20agents%20for%20biodata%20exploration.pdf)
 
 **12:00 - 13:00** Lunch break
 
