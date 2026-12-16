@@ -4,7 +4,7 @@
 
 ## 📔 Agenda (18 January)
 
-**09:00 - 10:30** [Introduction to LLMs](./slides/Introduction%20to%20LLMs.pdf)
+**09:00 - 10:30** [Introduction to LLMs](https://sibcloud-my.sharepoint.com/:p:/g/personal/panayiotis_smeros_sib_swiss/cQrocB6sYeP8RIrQEsEDdLT2EgUCjEGED91_EbuYu7nkrYWuQg)
 
 **10:30 - 11:00** Coffee break
 
