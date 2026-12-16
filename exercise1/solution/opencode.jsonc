@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Remote MCP servers answering questions 1 to 3, all public and without authentication.
+  // Set "enabled": false on the ones not needed to keep the context small.
+  "mcp": {
+    // Question 1: interactions and functional enrichment
+    "string": {
+      "type": "remote",
+      "url": "https://mcp.string-db.org/",
+      "enabled": true
+    },
+    // Question 2: target-disease associations, queried with GraphQL
+    "opentargets": {
+      "type": "remote",
+      "url": "https://mcp.platform.opentargets.org/mcp",
+      "enabled": true
+    },
+    // Question 3: SIB resources (UniProt, Rhea, Bgee, OMA...), queried with SPARQL
+    "expasy": {
+      "type": "remote",
+      "url": "https://chat.expasy.org/mcp/",
+      "enabled": true
+    }
+  }
+}
