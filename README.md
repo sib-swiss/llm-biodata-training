@@ -4,7 +4,7 @@
 
 ## 📔 Agenda (18 January)
 
-**09:00 - 10:30** [Introduction to LLMs](./slides/Introduction%20to%20LLMs%20(BAIBE2026).pdf)
+**09:00 - 10:30** [Introduction to LLMs](./slides/Introduction%20to%20LLMs.pdf)
 
 **10:30 - 11:00** Coffee break
 
