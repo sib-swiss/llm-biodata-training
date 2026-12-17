@@ -1,19 +1,16 @@
 # Exercise 2: build your own MCP server and agent
 
-In [exercise 1](../exercise1) the questions were answered by MCP servers and skills plugged in OpenCode. Here you write both sides yourself in one notebook: a MCP server with 2 tools wrapping an API, and the agent, a LLM calling these tools in a loop.
+In [exercise 1](../exercise_1) question 4 was the only one without a MCP server: gnomAD does not provide one. Here you write it yourself in one notebook, with the agent that uses it: a MCP server with 2 tools wrapping the gnomAD API, and an agent made with [PydanticAI](https://ai.pydantic.dev), a LLM calling these tools in a loop.
 
-There are 3 versions of the notebook:
+| File | Content |
+| --- | --- |
+| [`exercise_2.ipynb`](exercise_2.ipynb) | Notebook to complete, with 2 `TODO`: one tool of the server, and the agent |
+| [`solutions/exercise_2/exercise_2.ipynb`](../solutions/exercise_2/exercise_2.ipynb) | Complete notebook |
 
-| Notebook | Question of exercise 1 | API | Agent |
-| --- | --- | --- | --- |
-| [`exercise2.ipynb`](exercise2.ipynb) | 4, the only one without a MCP server | gnomAD | Loop written by hand |
-| [`exercise2-pydanticai.ipynb`](exercise2-pydanticai.ipynb) | 4 | gnomAD | [PydanticAI](https://ai.pydantic.dev) |
-| [`exercise2-string.ipynb`](exercise2-string.ipynb) | 1 | STRING | Loop written by hand |
+Open `exercise_2.ipynb` in JupyterLab and run the cells from the top.
 
-Open a notebook in JupyterLab and run the cells from the top.
-
-The notebooks install what they need: the official [MCP Python SDK](https://py.sdk.modelcontextprotocol.io) version 2 for the server and the client, `requests` to call the API, and `openai` or `pydantic-ai-slim` to call the LLM. The server, the client and the agent run in the kernel of the notebook, there is no other process to start.
+The notebook installs what it needs: the official [MCP Python SDK](https://py.sdk.modelcontextprotocol.io) version 2 for the server and the client, `pydantic-ai-slim` for the agent, `requests` to call the gnomAD API. The server, the client and the agent run in the kernel of the notebook, there is no other process to start.
 
 The LLM is set in the first cells: an OpenAI-compatible endpoint, its API key read from the `LLM_API_KEY` environment variable, and a model name.
 
-The gnomAD API refuses requests after about 10 per minute from the same address, shared by everyone working in the same JupyterLab. The gnomAD notebooks keep the results in memory and wait when a request is refused.
+The gnomAD API refuses requests after about 10 per minute from the same address, shared by everyone working in the same JupyterLab. The notebook keeps the results in memory and waits when a request is refused.
