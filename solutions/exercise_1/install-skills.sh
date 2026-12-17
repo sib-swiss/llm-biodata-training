@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Install the skill answering question 4 from google-deepmind/science-skills.
-# Usage: ./solution/install-skills.sh [target-folder]
-# Default target: .opencode/skills/ in the practical folder, where OpenCode looks for project skills.
+# Fallback when the skills path of opencode.jsonc does not work:
+# copy the skill answering question 4 from google-deepmind/science-skills.
+# Usage: ./solutions/exercise_1/install-skills.sh [target-folder]
+# Default target: exercise_1/.opencode/skills/, where OpenCode looks for project skills.
 set -euo pipefail
 
-PRACTICAL_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+PRACTICAL_DIR="$(cd "$(dirname "$0")/../../exercise_1" && pwd)"
 TARGET="${1:-$PRACTICAL_DIR/.opencode/skills}"
 # gnomad_database: question 4 · uv: needed to run its scripts
 SKILLS="gnomad_database uv"
@@ -25,4 +26,4 @@ for skill in $SKILLS; do
 done
 
 # The skill scripts are run with uv
-command -v uv >/dev/null || echo "uv not found, install it with: pip install uv"
+command -v uv >/dev/null || echo "uv not found, it must be preinstalled in the JupyterLab image"

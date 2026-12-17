@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Project config: merged with the global config (~/.config/opencode/opencode.json)
+  // where the LLM provider is already set up.
+  // Add the MCP servers you find here
+  "mcp": {},
+  // Add the folders holding the skills you find here
+  "skills": {
+    "paths": []
+  }
+}

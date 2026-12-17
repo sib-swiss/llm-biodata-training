@@ -1,17 +1,23 @@
-# Solution
+# Solution of exercise 1
+
+For trainers. The exercise is in [`exercise_1/`](../../exercise_1).
 
 | File | Content |
 | --- | --- |
-| [`opencode.jsonc`](opencode.jsonc) | Config with the 3 MCP servers used for questions 1 to 3 |
-| [`install-skills.sh`](install-skills.sh) | Installs the skill used for question 4 in `.opencode/skills/` |
+| [`opencode.jsonc`](opencode.jsonc) | Config with the 3 MCP servers used for questions 1 to 3, and the path of the skills for question 4 |
+| [`install-skills.sh`](install-skills.sh) | Fallback: installs the skill used for question 4 in `exercise_1/.opencode/skills/` |
 | [`check.py`](check.py) | Checks that the MCP servers answer, and prints the current answers to the 4 questions |
 
-Apply the solution from the practical folder, then restart OpenCode:
+To apply the solution:
+
+1. In OpenCode started from `exercise_1`, ask the agent: `Clone the repository https://github.com/google-deepmind/science-skills in the current directory`
+2. Copy the content of [`opencode.jsonc`](opencode.jsonc) in `exercise_1/opencode.jsonc`
+3. Restart OpenCode from `exercise_1`, and check with `/mcp` and `/skills`
+
+If the skill `gnomad-database` is not listed by `/skills`, copy it in `exercise_1/.opencode/skills/` instead, from a terminal at the root of the repository:
 
 ```sh
-cp solution/opencode.jsonc opencode.jsonc
-./solution/install-skills.sh
-opencode mcp list
+./solutions/exercise_1/install-skills.sh
 ```
 
 ## Tools
@@ -30,7 +36,7 @@ The 3 MCP servers are remote, public, without authentication, and run by the pro
 Obtained on 2026-12-11 by calling the tools directly. These are live databases: run `check.py` to get the current values before comparing.
 
 ```sh
-uv run solution/check.py
+uv run solutions/exercise_1/check.py
 ```
 
 The "without tools" column is what an assistant with web search only answered on the same day (Claude, up to 3 web searches per question). Your model will answer differently, the pattern is usually the same: the biology is often right, the values asked for are missing, guessed, or taken from another source than the one asked.
@@ -88,7 +94,7 @@ The question is about what the databases contain, not about what is known of mel
 The agent loads the skill `gnomad-database`, then runs its script:
 
 ```sh
-uv run .opencode/skills/gnomad-database/scripts/get_variant_frequency.py --rsid rs113851554 --output variant_frequency.json
+uv run science-skills/skills/gnomad_database/scripts/get_variant_frequency.py --rsid rs113851554 --output variant_frequency.json
 ```
 
 With the skill, gnomAD v4 (`gnomad_r4`), variant 2-66523432-G-T:
@@ -126,6 +132,6 @@ Not tested for this practical. Useful to discuss when a participant finds anothe
 
 - Run `check.py` a few days before the course. A server that moved shows as `FAIL`, an answer that changed shows in the output: update the tables above.
 - `opencode.jsonc` uses the format of OpenCode 1.x, the JupyterLab image ships 1.18.33.
-- The skill needs `uv` and `git` in the JupyterLab image, and outgoing HTTPS to `gnomad.broadinstitute.org`. The MCP servers need outgoing HTTPS to `mcp.string-db.org`, `mcp.platform.opentargets.org` and `chat.expasy.org`.
+- `uv` and `git` must be preinstalled in the JupyterLab image, participants are not asked to install anything. The skill also needs outgoing HTTPS to `gnomad.broadinstitute.org`, and installing it needs `github.com`. The MCP servers need outgoing HTTPS to `mcp.string-db.org`, `mcp.platform.opentargets.org` and `chat.expasy.org`.
 - With 3 servers enabled the agent gets 41 tool descriptions in every request. Small models pick better with 1 server enabled at a time.
 - In step 1 some agents ignore the instruction and call the API of the resource from the shell. It is a good moment to discuss what a skill is: the same thing, written down once and reviewed.

@@ -5,7 +5,7 @@
 """Check the MCP servers of the solution, and print the current answers to the 4 questions.
 
 Run it before the course, databases are updated and the expected answers change:
-    uv run solution/check.py
+    uv run solutions/exercise_1/check.py
 """
 
 import asyncio
@@ -18,7 +18,7 @@ from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
 
 HERE = Path(__file__).parent
-DATA = HERE.parent / "data"
+DATA = HERE.parents[1] / "exercise_1" / "data"
 
 
 def load_servers() -> dict[str, str]:

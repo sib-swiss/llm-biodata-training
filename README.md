@@ -14,7 +14,7 @@
 
 **13:00 - 13:30** Setting-up your environment
 
-**13:30 - 14:30** Hands-on: configure a coding agent for biodata exploration
+**13:30 - 14:30** [Hands-on: configure a coding agent for biodata exploration](./exercise_1/)
 - Customize a Claude Code or OpenCode agent with suitable skills and MCP servers to answer complex biodata questions.
 
 **14:30 - 15:00** Coffee break
