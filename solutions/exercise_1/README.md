@@ -1,26 +1,24 @@
 # Solution of exercise 1
 
-For trainers. The exercise is in [`exercise_1/`](../../exercise_1).
+One working solution of [`exercise_1/`](../../exercise_1): the tools we chose for each question, why, and the answers to expect with and without them.
 
-| File | Content |
-| --- | --- |
-| [`opencode.jsonc`](opencode.jsonc) | Config with the 3 MCP servers used for questions 1 to 3, and the path of the skills for question 4 |
-| [`install-skills.sh`](install-skills.sh) | Fallback: installs the skill used for question 4 in `exercise_1/.opencode/skills/` |
-| [`check.py`](check.py) | Checks that the MCP servers answer, and prints the current answers to the 4 questions |
+If you follow the course on your own, do the exercise first, and come here to compare. There is more than one good solution: another server or skill that gives the same values is as valid as the ones below.
 
-To apply the solution:
+## Apply the solution
 
-1. In OpenCode started from `exercise_1`, ask the agent: `Clone the repository https://github.com/google-deepmind/science-skills in the current directory`
+[`opencode.jsonc`](opencode.jsonc) is the config of the solution, with the 3 MCP servers used for questions 1 to 3, and the path of the skills for question 4.
+
+1. Download the skills, as in step 4 of the exercise: from the top folder of the file browser, `Git` > `Clone a Repository`, and paste `https://github.com/google-deepmind/science-skills.git`. The folder `science-skills` must be next to `llm-biodata-training`.
 2. Copy the content of [`opencode.jsonc`](opencode.jsonc) in `exercise_1/opencode.jsonc`
-3. Restart OpenCode from `exercise_1`, and check with `/mcp` and `/skills`
-
-If the skill `gnomad-database` is not listed by `/skills`, copy it in `exercise_1/.opencode/skills/` instead, from a terminal at the root of the repository:
-
-```sh
-./solutions/exercise_1/install-skills.sh
-```
+3. Restart OpenCode from `exercise_1`, and check with `/mcp` that the 3 servers are connected, and with `/skills` that `gnomad-database` is listed
 
 ## Tools
+
+How we got there, following step 2 of the exercise:
+
+1. Each question names its resource, or the hint does. The first place to look is the website of that resource, or its GitHub organisation: STRING, Open Targets and Expasy each run an official MCP server.
+2. The same 3 servers are in the [dbcls list](https://github.com/dbcls/remote-mcp-servers) of remote servers, which confirms the URL and that they are still working.
+3. gnomAD has no official MCP server. Searching "gnomad" on [skills.sh](https://www.skills.sh) leads to the science-skills repository of Google DeepMind, which has one skill per database.
 
 | # | Resource | Tool | Run by | Found in |
 | --- | --- | --- | --- | --- |
@@ -29,21 +27,17 @@ If the skill `gnomad-database` is not listed by `/skills`, copy it in `exercise_
 | 3 | UniProt and Rhea | MCP server `https://chat.expasy.org/mcp/` | SIB | [dbcls list](https://github.com/dbcls/remote-mcp-servers), [expasy.org](https://www.expasy.org) |
 | 4 | gnomAD | Skill `gnomad-database` | Google DeepMind | [science-skills](https://github.com/google-deepmind/science-skills), [skills.sh](https://www.skills.sh) |
 
-The 3 MCP servers are remote, public, without authentication, and run by the provider of the resource. The skill runs Python scripts with `uv`, calling the public API of gnomAD.
+The 3 MCP servers are remote, public, without authentication, and run by the provider of the resource: the first choice in the order of preference of the exercise, with nothing to install and nobody else to trust than the database itself. The skill is community content: it runs Python scripts with `uv`, calling the public API of gnomAD, and its code is short enough to be read before use.
 
 ## Expected answers
 
-Obtained on 2026-12-11 by calling the tools directly. These are live databases: run `check.py` to get the current values before comparing.
-
-```sh
-uv run solutions/exercise_1/check.py
-```
+Obtained on 2026-12-11 by calling the tools directly. These are live databases, updated several times a year: your values can differ a little. Each section gives where to check on the website of the resource.
 
 The "without tools" column is what an assistant with web search only answered on the same day (Claude, up to 3 web searches per question). Your model will answer differently, the pattern is usually the same: the biology is often right, the values asked for are missing, guessed, or taken from another source than the one asked.
 
 ### 1. Enrichment of a gene list · STRING
 
-Tools called: `string_ppi_enrichment`, `string_enrichment` (species 9606).
+Tools called: `string_ppi_enrichment` for the interactions observed and expected, `string_enrichment` for the pathways, both with the gene list and the species (9606 for human).
 
 | | With the MCP server | Without tools |
 | --- | --- | --- |
@@ -56,9 +50,11 @@ The 11 genes: ATF4, DDIT3, DNAJC3, EDEM1, HERPUD1, HSPA5, HYOU1, PDIA4, SEL1L, S
 
 The LLM recognises the theme from the gene names. It cannot run the statistics: with a list from a real experiment, without an obvious theme, there is nothing to recognise.
 
+Check on [string-db.org](https://string-db.org): `Multiple proteins`, paste the list, then the `Analysis` tab.
+
 ### 2. Target-disease associations · Open Targets
 
-Tools called: `search_entities` to get the disease identifier (MONDO_0006559), `get_open_targets_graphql_schema`, `query_open_targets_graphql`.
+Tools called: `search_entities` to get the disease identifier (MONDO_0006559), `get_open_targets_graphql_schema` to learn how to write the query, `query_open_targets_graphql` to run it.
 
 With the MCP server, Open Targets release 26.12:
 
@@ -76,7 +72,44 @@ The ranking depends on the release: in 26.09 the fifth target was KLF5, and IL17
 
 ### 3. Reactions and enzymes · Expasy
 
-Tools called: `search_sparql_examples`, sometimes `search_sparql_classes`, then `execute_sparql_query` on `https://sparql.uniprot.org/sparql/`, with a federated query to Rhea. Melatonin is CHEBI:16796. The queries are in [`check.py`](check.py).
+Tools called: `search_sparql_examples` to find queries close to the question, sometimes `search_sparql_classes`, then `execute_sparql_query`. The agent writes the SPARQL query itself, from the examples. Melatonin is CHEBI:16796.
+
+<details>
+<summary>Queries giving the table below</summary>
+
+Reactions involving melatonin, on `https://sparql.rhea-db.org/sparql/`:
+
+```sparql
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rh: <http://rdf.rhea-db.org/>
+SELECT DISTINCT ?accession ?equation WHERE {
+  ?reaction rdfs:subClassOf rh:Reaction ; rh:accession ?accession ; rh:equation ?equation ;
+    rh:side/rh:contains/rh:compound/rh:chebi CHEBI:16796 .
+} ORDER BY ?accession
+```
+
+Reviewed human proteins catalyzing them, on `https://sparql.uniprot.org/sparql/`, with a federated query to Rhea:
+
+```sparql
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rh: <http://rdf.rhea-db.org/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX taxon: <http://purl.uniprot.org/taxonomy/>
+PREFIX up: <http://purl.uniprot.org/core/>
+SELECT DISTINCT ?protein ?gene ?reaction ?equation WHERE {
+  SERVICE <https://sparql.rhea-db.org/sparql> {
+    ?reaction rdfs:subClassOf rh:Reaction ; rh:equation ?equation ;
+      rh:side/rh:contains/rh:compound/rh:chebi CHEBI:16796 .
+  }
+  ?protein up:organism taxon:9606 ; up:reviewed true ;
+    up:annotation/up:catalyticActivity/up:catalyzedReaction ?reaction ;
+    up:encodedBy/skos:prefLabel ?gene .
+} ORDER BY ?gene
+```
+
+</details>
 
 | Reaction | Equation | Human protein |
 | --- | --- | --- |
@@ -89,12 +122,14 @@ Without tools: RHEA:15573 and ASMT only, with the right identifier. Two other re
 
 The question is about what the databases contain, not about what is known of melatonin metabolism. Only a query on the databases answers it.
 
+Check on [rhea-db.org](https://www.rhea-db.org) by searching `melatonin`, and on the UniProt entries [P46597](https://www.uniprot.org/uniprotkb/P46597) and [P22760](https://www.uniprot.org/uniprotkb/P22760).
+
 ### 4. Allele frequencies · gnomAD skill
 
 The agent loads the skill `gnomad-database`, then runs its script:
 
 ```sh
-uv run science-skills/skills/gnomad_database/scripts/get_variant_frequency.py --rsid rs113851554 --output variant_frequency.json
+uv run ../../science-skills/skills/gnomad_database/scripts/get_variant_frequency.py --rsid rs113851554 --output variant_frequency.json
 ```
 
 With the skill, gnomAD v4 (`gnomad_r4`), variant 2-66523432-G-T:
@@ -120,7 +155,7 @@ Check on [gnomAD](https://gnomad.broadinstitute.org/variant/2-66523432-G-T?datas
 
 ## Other tools that can work
 
-Not tested for this practical. Useful to discuss when a participant finds another way.
+Not tested for this practical. If you found one of them, compare its answers with the tables above.
 
 | # | Alternative |
 | --- | --- |
@@ -128,10 +163,8 @@ Not tested for this practical. Useful to discuss when a participant finds anothe
 | 2 | Skill `opentargets-database` of science-skills. The community [BioContextAI knowledgebase](https://biocontext.ai) MCP server also has a `query_open_targets_graphql` tool. |
 | 3 | [TogoMCP](https://togomcp.rdfportal.org/mcp) (`run_sparql`, `search_rhea_entity`), skill `uniprot-database` of science-skills |
 
-## Notes for trainers
+## Good to know
 
-- Run `check.py` a few days before the course. A server that moved shows as `FAIL`, an answer that changed shows in the output: update the tables above.
-- `opencode.jsonc` uses the format of OpenCode 1.x, the JupyterLab image ships 1.18.33.
-- `uv` and `git` must be preinstalled in the JupyterLab image, participants are not asked to install anything. The skill also needs outgoing HTTPS to `gnomad.broadinstitute.org`, and installing it needs `github.com`. The MCP servers need outgoing HTTPS to `mcp.string-db.org`, `mcp.platform.opentargets.org` and `chat.expasy.org`.
-- With 3 servers enabled the agent gets 41 tool descriptions in every request. Small models pick better with 1 server enabled at a time.
-- In step 1 some agents ignore the instruction and call the API of the resource from the shell. It is a good moment to discuss what a skill is: the same thing, written down once and reviewed.
+- With 3 servers enabled the agent gets 41 tool descriptions in every request. Small models pick better with 1 server enabled at a time: set `"enabled": false` on the others.
+- In step 1 some agents ignore the instruction and call the API of the resource from the shell. This is what a skill does: the same calls, written down once and reviewed.
+- Outside of the course JupyterLab, you need OpenCode 1.x (the config was written for 1.18), `git`, and `uv` to run the scripts of the skill.

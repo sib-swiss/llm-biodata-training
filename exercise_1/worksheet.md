@@ -10,6 +10,14 @@ Date:
 
 Copy each question from its grey box, and paste it in OpenCode.
 
+> [!WARNING]
+>
+> In the step **Without tools** only, put this line in front of each question, so the agent behaves like a regular chat assistant:
+>
+> ```
+> Answer using only your own knowledge and web search or fetch. Do not run shell commands or scripts.
+> ```
+
 ### Question 1
 
 ```
@@ -74,13 +82,7 @@ Give the overall allele frequency, the number of homozygous individuals, and the
 
 ## Without tools
 
-> [!WARNING]
->
-> In this step only, put this line in front of each question, so the agent behaves like a regular chat assistant:
->
-> ```
-> Answer using only your own knowledge and web search or fetch. Do not run shell commands or scripts.
-> ```
+Ask each question with the line of the warning in front.
 
 | # | Answer (key values) | Sure or guessing? | Checked on the resource website? |
 | --- | --- | --- | --- |

@@ -1,4 +1,4 @@
-# Practical: find the right tool for your agent
+# Hands-on: configure a coding agent for biodata exploration
 
 A coding agent with an LLM and web access answers general biology questions well. It does much worse when the answer has to be **computed** from a database (an enrichment, a count, a query across two databases), or sits behind a web application that a search engine does not index (association scores, allele frequencies).
 
@@ -44,7 +44,7 @@ In the JupyterLab Launcher, click on `OpenCode`. A window named **Choose start d
 
 > [!IMPORTANT]
 >
-> OpenCode reads `opencode.jsonc` and the skills from the folder it is started in. Always start it from `exercise_1`, otherwise it will not see the tools you add.
+> OpenCode reads `opencode.jsonc`from the folder it is started in. Always start it from `exercise_1`, otherwise it will not see the MCPs and the skills you add.
 
 ### 3. Get around in OpenCode
 
@@ -175,8 +175,6 @@ A skill is a folder of files, so it has to be downloaded first. Then, as for a M
 
 Unlike MCP tools, only the name and description of a skill are sent to the LLM, the rest is read when the agent decides to use it. This is why adding a repository of 30 skills costs little.
 
-Skills often run Python scripts with [`uv`](https://docs.astral.sh/uv/), already installed in your JupyterLab.
-
 ## Step 5: ask again
 
 Ask the same questions in a new conversation, this time without the line of step 1. In the worksheet, note for each question:
@@ -189,13 +187,10 @@ Ask the same questions in a new conversation, this time without the line of step
 
 - For which questions was the first answer already good enough? For which was it wrong without saying so?
 - Did the agent always pick the right tool? What happens when two servers offer similar tools?
-- MCP server or skill: which was easier to find, to install, to trust? What does each cost in context size?
-- Databases are updated: the same question will give another answer after the next release. How would you record which version an answer comes from?
+- MCP server or skill: which was easier to find, to install, to trust?
 
 ## Bonus
 
-- Ask question 1 or 4 without any tool, and without the line of step 1: the agent is then free to write and run code. Does it get there by calling the API of the resource itself? In how many steps, compared to using the tool?
-- Chain tools in one question: take the top target of question 2, and ask for its high-confidence interaction partners, and the reactions it catalyzes
-- Add a server that needs an API key, passed in a header, for example the [Hugging Face MCP server](https://huggingface.co/mcp?login)
-- Compare the 2 models on the same question with `/models`: number of tool calls, mistakes in the tool arguments, final answer
-- Find a question from your own research that the agent cannot answer, then the tool that fixes it
+- Add an MCP server that needs an API key, sent in a header with a `headers` entry in its config: for example the [Hugging Face MCP server](https://huggingface.co/settings/mcp), whose settings page gives the config to use once you are logged in
+- Compare the 2 models on the same question (`/models`): number of tool calls, mistakes in the tool arguments, final answer
+- Take a question from your own research that the agent cannot answer, and find the tool that fixes it
