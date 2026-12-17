@@ -23,8 +23,8 @@
     }
   },
   // Question 4: skill gnomad-database of google-deepmind/science-skills,
-  // cloned in exercise_1. The path is relative to exercise_1
+  // cloned next to llm-biodata-training (step 4 of the exercise). The path is relative to exercise_1
   "skills": {
-    "paths": ["science-skills/skills"]
+    "paths": ["../../science-skills/skills"]
   }
 }
