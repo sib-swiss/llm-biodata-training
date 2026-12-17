@@ -15,7 +15,7 @@ You use [OpenCode](https://opencode.ai), already installed in your JupyterLab an
 | --- | --- |
 | [`worksheet.md`](worksheet.md) | The 4 questions, and the tables to fill in with your answers |
 | [`opencode.jsonc`](opencode.jsonc) | Project config for OpenCode, where you add the MCP servers and the skills |
-| [`data/genes.txt`](data/genes.txt) | Gene list for question 1 |
+| [`genes.txt`](genes.txt) | Gene list for question 1 |
 
 ## Setup
 
@@ -56,7 +56,7 @@ You type your question at the bottom and press `Enter`. Commands start with `/`:
 | Pick another model | `/models` |
 | List the MCP servers and their status | `/mcp` |
 | List the skills | `/skills` |
-| Attach a file to your message | `@data/genes.txt` |
+| Attach a file to your message | `@genes.txt` |
 | Quit | `ctrl+c` |
 
 **Restart OpenCode** means: quit with `ctrl+c`, then start it again. You will do it each time you change `opencode.jsonc`.

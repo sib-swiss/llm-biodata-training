@@ -13,7 +13,7 @@ Copy each question from its grey box, and paste it in OpenCode.
 ### Question 1
 
 ```
-The human genes in @data/genes.txt came out of a differential expression experiment.
+The human genes in @genes.txt came out of a differential expression experiment.
 
 Do the proteins they encode interact with each other more than expected by chance? Give the number of interactions observed and expected, and the p-value.
 
