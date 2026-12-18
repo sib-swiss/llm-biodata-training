@@ -1,1 +1,0 @@
-User notified of UniProt license on 2026-05-28. See https://www.uniprot.org/help/license and https://www.uniprot.org/help/api_queries
